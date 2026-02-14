@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Story</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html { scroll-behavior:smooth; }
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background: radial-gradient(circle at top,#2b0a1a,#0f0015 60%);
+color:white;
+overflow-x:hidden;
+transition:0.6s ease;
+}
+
+.section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:60px 20px;
+}
+#musicSection,
+#chatSection,
+#afterChat{
+  display:none;
+}
+
+.intro p{max-width:500px;opacity:0.7;}
+
+#musicSection{
+min-height:auto !important;
+display:block;
+padding:120px 20px;
+}
+
+/* ================= LANDSCAPE CARDS ================= */
+
+.card{
+display:none;
+max-width:950px;
+width:90%;
+margin:120px auto;
+padding:50px;
+border-radius:30px;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(18px);
+box-shadow:0 25px 60px rgba(0,0,0,0.5);
+transition:0.6s ease;
+position:relative;
+min-height:320px;
+overflow:hidden;
+}
+
+.card.active{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.card.right{flex-direction:row;}
+.card.left{flex-direction:row-reverse;}
+
+.card-content{
+width:48%;
+text-align:left;
+}
+
+.card h3{font-size:26px;margin-bottom:10px;}
+.card p{font-size:15px;opacity:0.85;margin-bottom:20px;}
+
+.card img{
+width:42%;
+border-radius:20px;
+opacity:0;
+transition:1s ease;
+}
+
+.card.right img{transform:translateX(150px);}
+.card.left img{transform:translateX(-150px);}
+
+.card img.reveal{
+opacity:1;
+transform:translateX(0);
+box-shadow:0 0 45px rgba(255,105,180,0.6);
+}
+
+.play-btn{
+margin-top:15px;
+width:70px;
+height:70px;
+border-radius:50%;
+background:#ec407a;
+border:none;
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+.progress-container{
+width:100%;
+height:6px;
+background:rgba(255,255,255,0.2);
+border-radius:5px;
+margin-top:15px;
+cursor:pointer;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ec407a,#ff80ab);
+}
+
+.time{font-size:12px;margin-top:6px;opacity:0.7;}
+
+/* ================= LYRIC ================= */
+
+.lyric-side{
+position:absolute;
+bottom:25px;
+width:38%;
+font-size:17px;
+line-height:1.6;
+color:#ffd1dc;
+opacity:0;
+transition:0.8s ease;
+pointer-events:none;
+}
+
+.card.right .lyric-side{
+left:40px;
+text-align:left;
+transform:translateX(-30px);
+}
+
+.card.left .lyric-side{
+right:40px;
+text-align:right;
+transform:translateX(30px);
+}
+
+.lyric-side.show{
+opacity:0.95;
+transform:translateX(0);
+}
+
+/* ================= CHAT ================= */
+
+#chatSection{
+background:linear-gradient(to bottom,#1a001f,#2a0033);
+}
+
+.chat-container{
+  max-width:360px;
+  width:100%;
+  margin:40px auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+
+
+.chat-img{
+width:100%;
+border-radius:20px;
+margin-bottom:20px;
+opacity:0;
+transform:translateY(30px);
+transition:1s ease;
+display:block;
+}
+
+
+.chat-img.show{
+opacity:1;
+transform:translateY(0);
+box-shadow:0 0 25px rgba(255,192,203,0.4);
+}
+
+.chat-ending{
+margin-top:30px;
+font-size:18px;
+opacity:0.8;
+}
+
+/* ===== FINAL END ANIMATION ===== */
+
+.final-end{
+  display:none;
+  opacity:0;
+  transform:translateY(40px);
+  transition:1.2s ease;
+}
+
+.final-end.show{
+  display:flex;
+  opacity:1;
+  transform:translateY(0);
+}
+
+.final-title{
+  font-size:26px;
+  margin-bottom:15px;
+  opacity:0;
+  animation:fadeUp 1.2s ease forwards;
+}
+
+.final-text{
+  opacity:0;
+  animation:fadeUp 1.2s ease forwards;
+  animation-delay:0.4s;
+}
+
+.final-btn{
+  margin-top:35px;
+  padding:12px 36px;
+  border-radius:30px;
+  font-size:16px;
+  background:#ec407a;
+  box-shadow:0 0 25px rgba(236,64,122,0.4);
+  opacity:0;
+  animation:fadeUp 1.2s ease forwards;
+  animation-delay:0.8s;
+}
+
+.final-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 35px rgba(255,128,171,0.8);
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.heart-glow{
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+  0%{
+    box-shadow:0 0 0px rgba(255,105,180,0);
+  }
+  50%{
+    box-shadow:0 0 40px rgba(255,105,180,0.6);
+  }
+  100%{
+    box-shadow:0 0 0px rgba(255,105,180,0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Tap-to-start overlay to satisfy browser autoplay policy -->
+<div id="startOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;justify-content:center;align-items:center;z-index:9999;cursor:pointer;" onclick="document.getElementById('bgMusic').play();this.remove();">
+  <div style="text-align:center;color:white;">
+    <div style="font-size:60px;">🎵</div>
+    <p style="font-size:20px;margin-top:15px;">Tap anywhere to start the experience</p>
+  </div>
+</div>
+
+<div class="section intro">
+<h1>Expect the unexpected Darling 😗</h1>
+<h2>This is the real start</h2>
+<p>This story is about How a devil fell for an angel.
+<br>And how the devil's love for the angel was the most beautiful thing he had ever experienced.
+<br> Zio Hinger the devil Saw the angel Khayzu Akthar and was mesmerized by her beauty and innocence.
+<br>He wanted to be with her and make her happy, but he was afraid of losing her or hurting her with his dark nature.
+<br>So he decided to express his feelings in a unique way, by creating a story that would show her how much he loves her and how much she means to him.
+<br>He wanted to surprise her with this story on Valentine's Day, and make it a memorable day for both of them.
+<br>So buckle up and enjoy the ride, because this story is full of love, surprises, emotions, and unforgettable moments that will make you smile, laugh, cry, and feel all the feels.
+<br> This is our story, and I hope you will love it as much as I do. Let's begin! 💞</p>
+</p>
+</div>
+
+<div class="section" id="musicSection">
+<h2>If I had to explain you in music…</h2>
+
+<!-- SONG 1 -->
+<div class="card active right" id="card1">
+<div class="card-content">
+<h3>My Happiness</h3>
+<p>Your smile and happiness is my ultimate goal 🥹🫠</p>
+<button class="play-btn" id="btn1">▶</button>
+<div class="progress-container" id="bar1"><div class="progress" id="progress1"></div></div>
+<div class="time" id="time1">00:00 / 00:00</div>
+</div>
+<img src="images/happy.jpg" id="img1">
+<audio id="song1" src="un vizhigalil.mp3"></audio>
+</div>
+
+<!-- SONG 2 -->
+<div class="card left" id="card2">
+<div class="card-content">
+<h3>A love between The Devil & The Angel</h3>
+<p>Feel the lines of heaven and hell meeting up darling 💞✨</p>
+<button class="play-btn" id="btn2">▶</button>
+<div class="progress-container" id="bar2"><div class="progress" id="progress2"></div></div>
+<div class="time" id="time2">00:00 / 00:00</div>
+</div>
+<img src="images/devang.jpg" id="img2">
+<audio id="song2" src="kalank.mp3"></audio>
+</div>
+
+<!-- SONG 3 -->
+<div class="card right" id="card3">
+<div class="card-content">
+<h3>My Baby's First Song to Me</h3>
+<p>I still remember how excited and expression full your face was while you sang it to me 🤌🏻🫰🏻</p>
+<button class="play-btn" id="btn3">▶</button>
+<div class="progress-container" id="bar3"><div class="progress" id="progress3"></div></div>
+<div class="time" id="time3">00:00 / 00:00</div>
+</div>
+<img src="images/song.jpg" id="img3">
+<audio id="song3" src="nonsense.mp3"></audio>
+</div>
+
+<!-- SONG 4 -->
+<div class="card left" id="card4">
+<div class="card-content">
+<h3>Your Fragrance</h3>
+<p>The effect you left on me always makes me crave for you more Khayzu Akthar 🥰</p>
+<button class="play-btn" id="btn4">▶</button>
+<div class="progress-container" id="bar4"><div class="progress" id="progress4"></div></div>
+<div class="time" id="time4">00:00 / 00:00</div>
+</div>
+<img src="images/frag.jpg" id="img4">
+<audio id="song4" src="rait zara si.mp3"></audio>
+</div>
+
+<!-- SONG 5 -->
+<div class="card right" id="card5">
+<div class="card-content">
+<h3>Your Eyes</h3>
+<p>They were the reason I started crushing on you 😍</p>
+<button class="play-btn" id="btn5">▶</button>
+<div class="progress-container" id="bar5"><div class="progress" id="progress5"></div></div>
+<div class="time" id="time5">00:00 / 00:00</div>
+</div>
+<img src="images/eyes.jpg" id="img5">
+<audio id="song5" src="eyes.mp3"></audio>
+</div>
+
+</div>
+
+<div class="section" id="chatSection">
+<h2>That night...</h2>
+<div class="chat-container">
+<img src="images/1.png" class="chat-img">
+<img src="images/2.png" class="chat-img">
+<img src="images/3.png" class="chat-img">
+<img src="images/4.png" class="chat-img">
+<img src="images/5.png" class="chat-img">
+<img src="images/6.png" class="chat-img">
+<img src="images/7.png" class="chat-img">
+<img src="images/8.png" class="chat-img">
+</div>
+<p class="chat-ending"><span id="typewriter"></span></p>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="night changes.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="section final-end" id="afterChat">
+  <h2 class="final-title">That’s it…</h2>
+
+  <p class="final-text">
+    No more hidden texts.<br>
+    No more surprises.<br><br>
+  </p>
+
+  <button class="final-btn" onclick="goToConfession()">Close</button>
+</div>
+
+
+<script>
+   function go(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+
+  // 🔥 SHOW THE SECTION
+  el.style.display = "flex";
+
+  setTimeout(()=>{
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
+  },150);
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+
+function startHeartGlow(){
+  document.body.classList.add("heart-glow");
+}
+
+function stopHeartGlow(){
+  document.body.classList.remove("heart-glow");
+}
+
+
+const revealTimes={1:23,2:24,3:12,4:21,5:10};
+const lyricTexts={
+1:"Nee Dhinam Sirichaa Pothumae (If you just smile every day, that’s enough for me)",
+2:"Do Tarfa Hai Toh Yeh Sanjog Hai (It's amazing if love exists on both sides)",
+3:"I caught the L-O-V-E",
+4:"Dil Yeh Tumse Judta Hai (My heart is drawn to you)",
+5:"I wanna spend my life drowning in your eyes"
+};
+
+const songsPlayed={1:false,2:false,3:false,4:false,5:false};
+
+const bgMusic=document.getElementById("bgMusic");
+const chatSection=document.getElementById("chatSection");
+
+let lockActive=true;
+
+/* ===== FORMAT ===== */
+function format(sec){
+if(isNaN(sec)) return "00:00";
+const m=Math.floor(sec/60);
+const s=Math.floor(sec%60);
+return m.toString().padStart(2,'0')+":"+s.toString().padStart(2,'0');
+}
+
+/* ===== SONG SYSTEM ===== */
+
+for(let i=1;i<=5;i++){
+
+const song=document.getElementById("song"+i);
+const btn=document.getElementById("btn"+i);
+const img=document.getElementById("img"+i);
+const progress=document.getElementById("progress"+i);
+const bar=document.getElementById("bar"+i);
+const time=document.getElementById("time"+i);
+const card=document.getElementById("card"+i);
+
+btn.onclick=function(){
+
+if(song.paused){
+
+bgMusic.pause();
+
+document.querySelectorAll("audio").forEach(a=>{
+if(a!==song && a.id.startsWith("song")) a.pause();
+});
+
+song.play();
+btn.innerHTML="❚❚";
+
+}else{
+song.pause();
+btn.innerHTML="▶";
+}
+};
+
+song.ontimeupdate=function(){
+
+progress.style.width=(song.currentTime/song.duration)*100+"%";
+time.innerHTML=format(song.currentTime)+" / "+format(song.duration);
+
+const existingLyric=card.querySelector(".lyric-side");
+
+if(song.currentTime>=revealTimes[i]){
+
+img.classList.add("reveal");
+
+if(!existingLyric){
+const lyric=document.createElement("div");
+lyric.className="lyric-side";
+lyric.innerText=lyricTexts[i];
+card.appendChild(lyric);
+setTimeout(()=>lyric.classList.add("show"),100);
+}
+
+}else{
+img.classList.remove("reveal");
+if(existingLyric) existingLyric.remove();
+}
+};
+
+bar.onclick=function(e){
+song.currentTime=(e.offsetX/bar.clientWidth)*song.duration;
+};
+
+song.onended=function(){
+
+btn.innerHTML="▶";
+songsPlayed[i]=true;
+
+const next=document.getElementById("card"+(i+1));
+if(next){
+next.classList.add("active");
+setTimeout(()=>next.scrollIntoView({behavior:"smooth",block:"center"}),500);
+}
+
+if(Object.values(songsPlayed).every(v=>v)){
+cinematicPause();
+bgMusic.play
+}
+
+
+};
+}
+
+
+
+
+/* ===== CINEMATIC PAUSE ===== */
+
+function cinematicPause(){
+
+const overlay=document.createElement("div");
+overlay.style.position="fixed";
+overlay.style.inset="0";
+overlay.style.background="rgba(0,0,0,0.85)";
+overlay.style.display="flex";
+overlay.style.justifyContent="center";
+overlay.style.alignItems="center";
+overlay.style.fontSize="22px";
+overlay.style.color="#ffd1dc";
+overlay.style.letterSpacing="1px";
+overlay.style.opacity="0";
+overlay.style.transition="1s ease";
+overlay.innerText="Last Valentine's Day...";
+
+document.body.appendChild(overlay);
+
+setTimeout(()=>overlay.style.opacity="1",100);
+
+setTimeout(()=>{
+overlay.style.opacity="0";
+setTimeout(()=>{
+overlay.remove();
+bgMusic.play();
+go('chatSection');
+
+},1000);
+},2500);
+}
+
+
+
+/* ===== CHAT IMAGE ANIMATION ===== */
+
+document.querySelectorAll(".chat-img").forEach(img=>{
+new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting) img.classList.add("show");
+});
+},{threshold:0.3}).observe(img);
+});
+
+/* ===== TYPEWRITER ===== */
+
+const text="These screenshot actually shows how much we have grown together khayzu ma 🥹😌👑🤌🏻✨ ";
+const target=document.getElementById("typewriter");
+let typed=false;
+
+new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting && !typed){
+typed=true;
+let i=0;
+function type(){
+  if(i < text.length){
+    target.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 50);
+  } else {
+    // ✅ TYPEWRITER FINISHED
+    setTimeout(()=>{
+      const end = document.getElementById("afterChat");
+      end.style.display = "block";
+      setTimeout(()=> end.classList.add("show"), 50);
+      end.scrollIntoView({behavior:"smooth"});
+    }, 800);
+  }
+}
+
+type();
+
+
+}
+});
+},{threshold:0.7}).observe(target);
+
+});
+
+function goToConfession(){
+  document.body.style.opacity="0";
+  setTimeout(()=>{
+    window.location.href="confession.html";
+  },800);
+}
+
+</script>
+
+</body>
+</html>

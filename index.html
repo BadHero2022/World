@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Only For You 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            color: #444;
+        }
+
+        .quiz-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-weight: 400;
+        }
+
+        .question {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            background: #ec407a;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #d81b60;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #d81b60;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>Let’s see how well you know us 💞</h2>
+
+    <!-- 🔥 EDIT QUESTIONS + OPTIONS BELOW -->
+
+    <div class="question">
+        <p>1️⃣ What was my first impression about you?</p>
+        <label><input type="radio" name="q1" value="a"> Looks</label>
+        <label><input type="radio" name="q1" value="b"> Funny</label>
+        <label><input type="radio" name="q1" value="c"> Eyes</label>
+    </div>
+
+    <div class="question">
+        <p>2️⃣ When did you say first in live?</p>
+        <label><input type="radio" name="q2" value="a"> 27 Sep 2024</label>
+        <label><input type="radio" name="q2" value="b"> 29 Oct 2024</label>
+        <label><input type="radio" name="q2" value="c"> 22 Oct 2024</label>
+    </div>
+
+    <div class="question">
+        <p>3️⃣ Which name do I use often?</p>
+        <label><input type="radio" name="q3" value="a"> Khayzu Akthar🥰</label>
+        <label><input type="radio" name="q3" value="b"> En Chellam🤌🏻</label>
+        <label><input type="radio" name="q3" value="c"> Jaan 💗</label>
+    </div>
+
+    <button onclick="checkAnswers()">Unlock 💖</button>
+
+    <div class="message" id="result"></div>
+</div>
+
+<script>
+
+function checkAnswers() {
+
+    // 🔥 SET CORRECT OPTIONS HERE
+    const correct1 = "c"; 
+    const correct2 = "c"; 
+    const correct3 = "a"; 
+
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    const q3 = document.querySelector('input[name="q3"]:checked');
+
+    if (!q1 || !q2 || !q3) {
+        document.getElementById("result").innerText =
+            "Heyyy 😏 You need to answer all questions first!";
+        return;
+    }
+
+    if (q1.value === correct1 &&
+        q2.value === correct2 &&
+        q3.value === correct3) {
+
+        window.location.href = "welcome.html";
+
+    } else {
+        document.getElementById("result").innerText =
+            "Mrs. Perfect Try Again 😗";
+    }
+}
+
+</script>
+
+</body>
+</html>

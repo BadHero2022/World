@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Khayzraan Akthar's World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html{scroll-behavior:smooth;}
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(180deg,#2b0a1a,#1a001f);
+color:white;
+overflow-x:hidden;
+}
+body.locked{overflow:hidden;}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:80px 20px;
+text-align:center;
+}
+
+.section{
+display:none;
+margin-top:120px;
+}
+
+button{
+margin-top:25px;
+padding:12px 28px;
+border:none;
+border-radius:25px;
+background:#ec407a;
+color:white;
+cursor:pointer;
+font-size:15px;
+}
+
+/* DATE */
+.date-box{
+background:rgba(255,255,255,0.06);
+padding:20px;
+border-radius:16px;
+margin:20px 0;
+}
+
+/* POEM */
+.poem-paper{
+background:#fdf3e7;
+color:#3b2e2a;
+padding:40px;
+border-radius:18px;
+font-family:'Comic Sans MS','Brush Script MT',cursive;
+white-space:pre-line;
+line-height:1.8;
+max-width:720px;
+margin:40px auto;
+}
+
+/* NICKNAMES */
+.nicknames button{
+margin:6px;
+background:rgba(255,255,255,0.12);
+}
+
+/* POPUPS */
+.story-popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(6px);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:.4s;
+z-index:200;
+}
+.story-popup.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.story-box{
+background:#fff8f2;
+color:#222;
+padding:30px;
+border-radius:18px;
+max-width:420px;
+text-align:center;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:15px;
+margin-top:25px;
+}
+.gallery img{
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+border-radius:14px;
+cursor:pointer;
+}
+
+.us-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.artwork-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:15px;
+  max-width:420px;
+  margin:25px auto;
+}
+
+
+/* IMAGE MODAL */
+#imgModal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.9);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:.3s;
+z-index:300;
+}
+#imgModal.show{opacity:1;pointer-events:auto;}
+#imgModal img{max-width:90%;max-height:90%;border-radius:18px;}
+
+/* PROMISE CHAT */
+.chat-container{
+max-width:360px;
+margin:40px auto;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+.chat-img{
+width:100%;
+border-radius:20px;
+margin-bottom:20px;
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+.chat-img.show{opacity:1;transform:translateY(0);}
+
+</style>
+</head>
+
+<body>
+
+<audio id="mainBgm" loop>
+<source src="memories.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="promiseMusic" loop>
+<source src="chat_bgm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Tap-to-start overlay to satisfy browser autoplay policy -->
+<div id="startOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;justify-content:center;align-items:center;z-index:9999;cursor:pointer;" onclick="document.getElementById('mainBgm').play();this.remove();">
+  <div style="text-align:center;color:white;">
+    <div style="font-size:60px;">🎵</div>
+    <p style="font-size:20px;margin-top:15px;">Tap anywhere to start the experience</p>
+  </div>
+</div>
+
+<div class="container">
+
+<h1>You won the Quiz just Like You did with my heart😌</h1>
+<p>
+First of all, I wanna let you know I’m so proud of you.<br><br>
+I am sooooooooooo much LUCKY to have YOU in my life jaanu maaaa🤌🏻<br><br>
+I made this website simply coz I wanted to let you know you matter to me 🤗<br>
+So without getting tension I wasted my time and all making this…<br><br>
+Take your time and unravel this little world I made for us 👉🏻👈🏻
+</p>
+
+<button onclick="go('dates')">Continue 💗</button>
+
+<!-- DATES -->
+ <div class="section" id="dates">
+<h2>Our Time 🤍</h2>
+
+<div class="date-box">
+  <p>Since we met 🤗</p>
+  <div id="metDate" class="date-line"></div>
+  <div id="metYMD"></div>
+  <div id="metTotal"></div>
+</div>
+
+<div class="date-box">
+  <p>Since we became lovers 🥰</p>
+  <div id="loverDate" class="date-line"></div>
+  <div id="loverYMD"></div>
+  <div id="loverTotal"></div>
+</div>
+
+<div class="date-box">
+  <p>Since you proposed to me live 🥹</p>
+  <div id="proposeDate" class="date-line"></div>
+  <div id="proposeYMD"></div>
+  <div id="proposeTotal"></div>
+</div>
+
+<div class="date-box">
+  <p>Next day begins in 🤍</p>
+  <div id="nextDayCountdown"></div>
+</div>
+<button onclick="go('nicknameSection')" style="margin-top:30px;">Continue 💖</button>
+</div>
+
+
+
+<!-- NICKNAMES -->
+<div class="section nicknames" id="nicknameSection">
+<h3>The Names I Call You</h3>
+<h2>Click each to unlock the story behind it 💗</h2>
+<button onclick="showStory('Because we both happened')">Khayzu Akthar</button>
+<button onclick="showStory('You’re Mine and I work under your control')">Captain</button>
+<button onclick="showStory('Through hardships you waited for someone like me now you deserve it all babes')">Angel</button>
+<button onclick="showStory('The only person who I personally wanted to take care of with food and sleep')">Snorlax/Munchlax</button>
+<button onclick="showStory('Whenever I say your my baby I never lied coz I am super protective towards you')">Papa/Chellam</button>
+<button onclick="showStory('I was not looking for you, you just caved in and gave me a LIFE so beautiful')">Jaan</button>
+
+<button onclick="go('questionBox')" style="margin-top:30px;">A Quick Question</button>
+</div>
+
+<!-- QUESTION -->
+<div class="section" id="questionBox">
+<h2>Do you trust me enough to click yes? 🤍</h2>
+<button onclick="go('textPoem')">Yes 🫶</button>
+<button onclick="noResponse()">No 😌</button>
+<p id="responseText"></p>
+</div>
+
+
+<!-- TEXT POEM -->
+<div class="section" id="textPoem">
+<h2>A Little Something 🤍</h2>
+<div class="poem-paper">
+Your 💕 My 💞
+Hey I know ur sleeping but I wanted u to know 
+Your the light that filled my darkness with hope
+Your the angel that blessed me with an unwavering support 
+Your the yin of this yang sitting here
+Your the one who hold this bar very tightly even tho it weighs so much
+Your the person whose name is enough to make me smile in my sadness
+Your the support that everyone dreams abt yet I have yu when I didn't dreamt 
+Your the sun that shines upon me in my morning sky
+Your the moon that I search for in my night sky
+Your the star that shines near this moon in the night sky 
+Your the planet to which this moon wants to orbit with 
+Your the leaf I will choose even if there are thousands of flowers 
+Your the melody which I never get bored listening to 
+Your the only wish of my shooting star 
+Your the brightness of my darkness
+Your the cat who I will choose in the whole population of cats 
+Your the sun around which my planets revolve around
+Your the endless thought that fills my mind 
+Your the mother that this child searches for anything and everything 
+Your the prayer that I never get tired of praying 
+Your the dua that I never leave without doing 
+Your the diary that know me better than anyone 
+Your the shell that protects this turtle 
+Your the gills that helps this fish to breath
+Your the vehicle that carries every problem of this devil as urself w him
+Your the bird I never thought I will get to pet for myself 
+Your the tree that provides me with oxygen 
+Your the the eyes that I never wanna lose
+Your the nose that helps me smell pleasant things 
+Your the ear that let me hear everything 
+Your the mouth that helps me speak out 
+Your the lips that closes me and protect anything else from entering 
+Your the eyelids that protects me from dust and bad things
+Your the tongue that helps me taste the term love in this life
+Your the home that I want to go back to 
+Your the hand that holds things for me
+Your the legs that walks, jogs and runs for me 
+Your absence is my worst nightmare 
+Your hurt is my personal graveyard 
+Your sadness is my skipping heartbeat 
+Your anger is my unpredictable calamity 
+Your smile is my pain relief tablet 
+Your laugh, tho weird, my favourite thing in this world 
+Your body I am the owner 
+Your face my other identity 
+Your heart the pair of my heart 
+Your presence the reason for my smile
+Your care the reason that I am alive 
+Your love the reason I can be genuine 
+Your loyalty beats everyone else's 
+Your affection never matches even my mom's
+Your console heals me seeing you try itself 
+Your wishes my wishes
+Your hopes my hopes
+Your emptiness my emptiness 
+Your heartbeat my lifespan 
+Your lonely? Je suis ici avec vous 
+Your sad? I will make u happy again
+Your angry? I will cool yu down and heal yu 
+Your feeling sorry? I will make ur mood lit up 
+Your feeling bad ? I will make it gud ✨ 
+Your missing me? I will throw anything to spend the day w yu thru whichever way possible 
+Your tired? Sleep in my lap
+Your broken? Cry in my shoulders 
+Your unsure? I will make u understand 
+Your confused? I will clear it all for yu
+Your forgot? I will be your memory bank 
+You need energy? I will be your power Bank 
+You need help? I am ready for doing it
+Your not well? I will take care of yu
+Your misunderstanding? I will be patient and help yu out of it 
+Your numb? I will make u feel ur body again
+You need me? I am all urs 
+You want hug? I am all urs 
+You need to cuddle with me? I am all urs
+You want my love? I am all urs
+You don't want me to leave? Well I am never leaving coz again... I AM ALL YOURS
+You need breath, lemme be ur oxygen;
+You need water, lemme be ur personal ocean;
+You need food, lemme be ur fav food ;
+You need dress, lemme be it protecting yu ;
+You need ride, lemme be ur driver;
+You need to see things, lemme be ur specs;
+You need vibes, lemme be ur music;
+You need light, lemme be ur sun;
+You need time, lemme be ur watch;
+To the girl who carries my burden with me and thr for me in my lowness and loves me more than anyone 🥹...
+Sorry for hurting you at times and I want to tell you that I am really lucky to have you in my life ... 
+Your my baby, guardian angel, little princess, commanding queen, my life, my wife, my world , MY EVERYTHING
+</div>
+<button onclick="go('pic1')">There’s more…</button>
+</div>
+
+<!-- PIC POEM 1 -->
+<div class="section pic-poem" id="pic1">
+<img src="images/picpoem1.jpg"><br>
+<button onclick="go('pic2')">There is one more…</button>
+</div>
+
+<!-- PIC POEM 2 -->
+<div class="section pic-poem" id="pic2">
+<img src="images/picpoem2.jpg"><br>
+<button onclick="go('gallery')">Continue…</button>
+</div>
+
+<!-- GALLERY -->
+<div class="section" id="gallery">
+<h2>Our Moments💚</h2>
+<p>Open each of them and feel our moments together💞 </p>
+
+<h3>Your Artwork🎨</h3>
+<div class="gallery artwork-grid">
+
+<img src="images/art1.jpg" onclick="openImg(this)">
+<img src="images/art2.png" onclick="openImg(this)">
+<img src="images/art3.png" onclick="openImg(this)">
+<img src="images/art4.png" onclick="openImg(this)">
+<img src="images/art5.png" onclick="openImg(this)">
+<img src="images/art6.jpg" onclick="openImg(this)">
+</div>
+
+<h3>My Sunshine🌞</h3>
+<img src="images/sunshine.jpg" style="max-width:300px;border-radius:18px;" onclick="openImg(this)">
+
+<h3>US💜</h3>
+<div class="gallery us-grid">
+<img src="images/us1.jpg" onclick="openImg(this)">
+<img src="images/us2.jpg" onclick="openImg(this)">
+<img src="images/us3.jpg" onclick="openImg(this)">
+<img src="images/us4.jpg" onclick="openImg(this)">
+<img src="images/us5.jpg" onclick="openImg(this)">
+<img src="images/us6.jpg" onclick="openImg(this)">
+<img src="images/us7.jpg" onclick="openImg(this)">
+<img src="images/us8.jpg" onclick="openImg(this)">
+<img src="images/us9.jpg" onclick="openImg(this)">
+</div>
+
+
+<h3>Most Recent Pic of Us🤌🏻👑✨</h3>
+<img src="images/us10.jpg" style="max-width:320px;border-radius:18px;" onclick="openImg(this)"><br>
+
+<button onclick="openPromise()">Open Promise 🤍</button>
+</div>
+
+<!-- PROMISE -->
+<div class="section" id="promiseSection">
+<h2>Our Promise 🤍</h2>
+
+<div class="chat-container">
+<img src="images/P1.png" class="chat-img">
+<img src="images/P2.png" class="chat-img">
+<img src="images/P3.png" class="chat-img">
+<img src="images/P4.png" class="chat-img">
+<img src="images/P5.png" class="chat-img">
+</div>
+
+<button onclick="closePromise()">Close & Continue</button>
+</div>
+
+<div class="section" id="afterPromise" style="display:none;text-align:center;">
+  <h2>Do you wanna know something? 🤍</h2>
+  <button onclick="openKnowPopup()">Yes…</button>
+</div>
+
+<div class="story-popup" id="knowPopup">
+  <div class="story-box">
+    <p>
+      This promise was made when you were sleeping one day and I felt soooooooooo muchhhhhh love for you, 
+      Like I always say even if it hurts me I'm gonna reshsape the broken pieces with my own hands.... 😸
+    </p>
+    <button onclick="closeKnowPopup()">Close 🤍</button>
+  </div>
+</div>
+
+<!-- STORY POPUP -->
+<div class="story-popup" id="storyPopup">
+<div class="story-box">
+<p id="storyContent"></p>
+<button onclick="closeStory()">Close 🤍</button>
+</div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div id="imgModal" onclick="this.classList.remove('show')">
+<img id="modalImg">
+</div>
+
+<script>
+function go(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+
+  document.body.classList.remove("locked"); // 🔥 IMPORTANT
+
+  el.style.display = "block";
+
+  setTimeout(()=>{
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
+  },150);
+}
+
+
+
+/* DATES */
+/* ===== DATE SYSTEM ===== */
+
+function formatDate(date){
+  return date.toLocaleDateString('en-GB',{
+    day:'numeric',
+    month:'long',
+    year:'numeric'
+  });
+}
+
+function calculateYMD(start, now){
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+  let days = now.getDate() - start.getDate();
+
+  if(days < 0){
+    months--;
+    const prevMonthDays = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      0
+    ).getDate();
+    days += prevMonthDays;
+  }
+
+  if(months < 0){
+    years--;
+    months += 12;
+  }
+
+  return { years, months, days };
+}
+
+function updateDateBlock(startDateStr, dateId, ymdId, totalId){
+  const start = new Date(startDateStr);
+  const now = new Date();
+
+  const ymd = calculateYMD(start, now);
+  const totalDays = Math.floor(
+    (now - start) / (1000 * 60 * 60 * 24)
+  );
+
+  document.getElementById(dateId).innerText =
+    "From " + formatDate(start);
+
+  document.getElementById(ymdId).innerText =
+    `${ymd.years} years ${ymd.months} months ${ymd.days} days`;
+
+  document.getElementById(totalId).innerText =
+    `(${totalDays} days total)`;
+}
+
+/* NEXT DAY COUNTDOWN */
+function updateNextDayCountdown(){
+  const now = new Date();
+  const tomorrow = new Date();
+  tomorrow.setHours(24,0,0,0);
+
+  let diff = tomorrow - now;
+
+  const hh = String(Math.floor(diff / (1000*60*60))).padStart(2,'0');
+  diff %= (1000*60*60);
+  const mm = String(Math.floor(diff / (1000*60))).padStart(2,'0');
+  diff %= (1000*60);
+  const ss = String(Math.floor(diff / 1000)).padStart(2,'0');
+  const ms = String(diff % 1000).padStart(3,'0');
+
+  document.getElementById("nextDayCountdown").innerText =
+    `${hh}:${mm}:${ss}:${ms}`;
+}
+
+function refreshAllDates(){
+  updateDateBlock(
+    "2024-09-21",
+    "metDate","metYMD","metTotal"
+  );
+
+  updateDateBlock(
+    "2024-09-27",
+    "loverDate","loverYMD","loverTotal"
+  );
+
+  updateDateBlock(
+    "2024-10-22",
+    "proposeDate","proposeYMD","proposeTotal"
+  );
+
+  updateNextDayCountdown();
+}
+
+setInterval(refreshAllDates, 50);
+
+
+/* IMAGE */
+function openImg(el){
+document.getElementById("modalImg").src=el.src;
+document.getElementById("imgModal").classList.add("show");
+}
+
+/* STORY */
+function showStory(t){
+document.getElementById("storyContent").innerText=t;
+document.getElementById("storyPopup").classList.add("show");
+}
+function closeStory(){
+document.getElementById("storyPopup").classList.remove("show");
+}
+
+function noResponse(){
+document.getElementById("responseText").innerHTML=
+"I promise you… this is not what you think it is 🤍<br><br>Are you ready now?";
+}
+
+/* PROMISE */
+function openPromise(){
+go('promiseSection');
+document.getElementById("mainBgm").pause();
+document.getElementById("promiseMusic").play();
+document.querySelectorAll(".chat-img").forEach((i,n)=>{
+setTimeout(()=>i.classList.add("show"),n*500);
+});
+}
+
+function closePromise(){
+  document.getElementById("promiseMusic").pause();
+  document.getElementById("mainBgm").play();
+  document.getElementById("promiseSection").style.display="none";
+
+  document.getElementById("afterPromise").style.display="block";
+  document.getElementById("afterPromise")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function openKnowPopup(){
+  document.getElementById("knowPopup").classList.add("show");
+}
+
+function closeKnowPopup(){
+  document.getElementById("knowPopup").classList.remove("show");
+
+  document.getElementById("endPage").style.display="block";
+  document.getElementById("endPage")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+<div class="section" id="endPage" style="display:none;text-align:center;">
+  <h2>This is the end of my work…</h2>
+  <p>
+    I made this so I can express my feelings in this valentine's day 🤍<br><br>
+    I didn’t know how else to say it,<br>
+    So I made this website to let you know how much you mean to me and how much I love you 🥹<br><br>
+  </p>
+
+  <button onclick="window.location.href='main.html'">Close</button>
+</div>
+
+</body>
+</html>

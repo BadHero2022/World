@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Small Surprise</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #fce4ec, #f8bbd0);
+            color: #444;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 60px 20px;
+        }
+
+        h1, h2 {
+            font-weight: 300;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background-color: #ec407a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #d81b60;
+        }
+
+        .card {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .note {
+            background: #fff3f8;
+            margin: 10px auto;
+            padding: 15px;
+            border-radius: 15px;
+            width: 80%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .note:hover {
+            background: #ffe0ec;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .final-message {
+            font-size: 18px;
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<section>
+    <h1>Before you enter...</h1>
+    <p>Are you ready for a small surprise?</p>
+    <button onclick="startExperience()">Yes</button>
+</section>
+
+<div id="mainContent" class="hidden">
+
+    <!-- 🎧 MUSIC SECTION -->
+    <section>
+        <h2>🎧 Songs Dedicated for You</h2>
+
+        <!-- 🔥 EDIT FILE NAMES BELOW -->
+
+        <div class="card">
+            <p><strong>My Happiness</strong></p>
+            <p>Your smile and happiness is my ultimate goal 🥹🫠</p>
+
+            <audio controls class="music-player">
+                <source src="un vizhigalil.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+
+        <div class="card">
+            <p><strong>A love between
+                The Devil & The Angel</strong></p>
+            <p>Feel the lines of heaven and hell meeting up darling💞✨</p>
+
+            <audio controls class="music-player">
+                <source src="kalank.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="card">
+            <p><strong>My Baby's First Song to Me</strong></p>
+            <p>I still remember how excited and expression full your face was while you sang it to me🤌🏻🫰🏻</p>
+
+            <audio controls class="music-player">
+                <source src="nonsense.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+    </section>
+
+    <!-- 🕰️ TIMELINE -->
+    <section>
+        <h2>🕰️ Little Moments</h2>
+
+        <div class="note" onclick="showMessage('The day we first talked... it felt unexpectedly easy.')">
+            📅 First Conversation
+        </div>
+
+        <div class="note" onclick="showMessage('Our first inside joke still makes me smile.')">
+            😄 First Inside Joke
+        </div>
+
+        <div class="note" onclick="showMessage('That moment I realised you matter more than you know.')">
+            🌸 That Realisation
+        </div>
+    </section>
+
+    <!-- 💌 HIDDEN NOTES -->
+    <section>
+        <h2>💌 Tap These</h2>
+
+        <div class="note" onclick="reveal(this, 'You make ordinary days better.')">
+            Tap me
+        </div>
+
+        <div class="note" onclick="reveal(this, 'You feel like calm in chaos.')">
+            Tap me
+        </div>
+
+        <div class="note" onclick="reveal(this, 'You deserve the softest kind of love.')">
+            Tap me
+        </div>
+    </section>
+
+    <!-- 💖 FINAL MESSAGE -->
+    <section>
+        <button onclick="finalReveal()">One Last Thing...</button>
+
+        <div id="finalText" class="hidden final-message">
+            <p>
+                I didn’t build this to impress you.  
+                I built it because you matter to me.  
+                No pressure. No expectations.  
+                Just something soft and honest. ❤️
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<script>
+
+    function startExperience() {
+        document.getElementById("mainContent").classList.remove("hidden");
+        window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+    }
+
+    function showMessage(message) {
+        alert(message);
+    }
+
+    function reveal(element, message) {
+        element.innerHTML = message;
+    }
+
+    function finalReveal() {
+        document.getElementById("finalText").classList.remove("hidden");
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // 🔥 AUTO PAUSE OTHER SONGS WHEN ONE PLAYS
+    const players = document.querySelectorAll('.music-player');
+
+    players.forEach(player => {
+        player.addEventListener('play', () => {
+            players.forEach(otherPlayer => {
+                if (otherPlayer !== player) {
+                    otherPlayer.pause();
+                }
+            });
+        });
+    });
+
+</script>
+
+</body>
+</html>

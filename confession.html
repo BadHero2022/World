@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Confession</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:radial-gradient(circle at top,#2b0a1a,#0f0015 60%);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+padding:30px;
+transition:1s ease;
+}
+
+
+
+.letter{
+max-width:600px;
+background:rgba(255,255,255,0.05);
+padding:50px;
+border-radius:30px;
+backdrop-filter:blur(20px);
+box-shadow:0 25px 60px rgba(0,0,0,0.5);
+animation:fadeIn 1.5s ease;
+}
+
+
+/* PFP ATTRACTION SECTION */
+.pfp-wrap{
+  position:fixed;
+  bottom:20%;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:50px;
+  opacity:1;
+  z-index:1100;
+}
+
+
+.pfp{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 0 25px rgba(255,182,193,0.7);
+  transition: transform 3s ease;
+}
+
+/* Attraction movement */
+.pfp.left.move{
+  transform: translateX(25px);
+}
+
+.pfp.right.move{
+  transform: translateX(-25px);
+}
+
+.between-text{
+  max-width:220px;
+  font-size:15px;
+  line-height:1.6;
+  color:#ffd1dc;
+  opacity:0;
+  animation: fadeIn 1.2s ease forwards;
+  animation-delay:1.2s;
+  text-align:center;
+}
+
+
+/* Animations */
+@keyframes orbitMove{
+  0%{
+    transform: translateX(0);
+  }
+  100%{
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+h2{
+font-weight:400;
+margin-bottom:20px;
+}
+
+p{
+line-height:1.8;
+opacity:0.9;
+}
+
+button{
+margin:20px 10px 0;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ec407a;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s ease;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px rgba(255,128,171,0.8);
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+#fireworks{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  pointer-events:none;
+}
+
+.firework-message{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-size:28px;
+  color:#ffd1dc;
+  animation:fadeIn 2s ease;
+  z-index:1000;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="letter">
+
+<h2>My Final Confession 🤍</h2>
+
+<p>
+I promise this is the last one... 
+I know you didn't expect this kind of gift, 
+That too after I told things like have to hold and all😁
+Anyways here is the thing
+I love you khayzu akthar
+I dont ever wanna lose you in my life
+You are very precious to me 😍
+I wont walk away even if you push me away, I will always be there for you
+I want us to grow together and live till we see our great grandchildren together 🤍
+Already I poured my feelings in the previous pages so.... 
+Without wasting OUR time 
+Jus one last question for you...
+Will you be my valentine?😁🫠🥰🥹❤️💗🫰🏻👑🤌🏻😌💞✨
+</p>
+
+<button onclick="answerYes()">Yes 🫶</button>
+
+<button onclick="answerNo()">No 😌</button>
+
+</div>
+
+<script>
+
+function answerYes(){
+
+  // Stop heartbeat
+  const heartBeat = document.getElementById("heartbeatSound");
+  heartBeat.pause();
+
+  // Play fireworks sound
+  const fireSound = document.getElementById("fireworkSound");
+  fireSound.volume = 0.5;
+  fireSound.play();
+
+  // Hide confession content
+  document.querySelector(".letter").style.display = "none";
+
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let hearts = [];
+
+  function createHeart(){
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.4;
+
+    for(let i=0;i<25;i++){
+      hearts.push({
+        x,y,
+        vx:(Math.random()-0.5)*4,
+        vy:(Math.random()-0.5)*4,
+        alpha:1,
+        size:8+Math.random()*6
+      });
+    }
+  }
+
+  function drawHeart(x,y,size,alpha){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(size/20,size/20);
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.bezierCurveTo(-10,-10,-25,10,0,25);
+    ctx.bezierCurveTo(25,10,10,-10,0,0);
+    ctx.fillStyle=`rgba(255,182,193,${alpha})`;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    hearts.forEach((h,i)=>{
+      h.x+=h.vx;
+      h.y+=h.vy;
+      h.alpha-=0.012;
+
+      drawHeart(h.x,h.y,h.size,h.alpha);
+
+      if(h.alpha<=0) hearts.splice(i,1);
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  const launch = setInterval(createHeart,600);
+
+  setTimeout(()=>{
+    clearInterval(launch);
+  },7000);
+
+  // Romantic message
+  const msg = document.createElement("div");
+  msg.className = "firework-message";
+  msg.innerHTML = "I already know you will say yes 🥰💞...Happy Second Valentine's Day!";
+  document.body.appendChild(msg);
+  // Show PFP wrap after 1.5 seconds
+// Show PFPs with orbit attraction
+setTimeout(()=>{
+
+  const wrap = document.createElement("div");
+  wrap.className = "pfp-wrap";
+
+  wrap.innerHTML = `
+  <img src="images/her.jpg" class="pfp left" id="pfpHer">
+
+  <div class="between-text">
+    <p>
+      From two separate worlds…<br>
+      to one shared heartbeat 🤍
+      Akthayzraan Forever 🫶🏻
+    </p>
+  </div>
+
+  <img src="images/me.jpg" class="pfp right" id="pfpMe">
+`;
+
+
+  document.body.appendChild(wrap);
+
+  // Orbit-style attraction motion
+  setTimeout(()=>{
+  document.getElementById("pfpHer").classList.add("move");
+  document.getElementById("pfpMe").classList.add("move");
+},400);
+
+
+},1500);
+
+
+}
+
+
+
+function answerNo(){
+document.body.innerHTML = `
+<div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;">
+<h1>I’ll still choose you again 🤍</h1>
+</div>
+`;
+}
+
+window.addEventListener("load",()=>{
+  const heartBeat = document.getElementById("heartbeatSound");
+  heartBeat.volume = 1.0; // max volume
+  // Don't auto-play; overlay handles it
+});
+
+</script>
+
+<!-- Tap-to-start overlay to satisfy browser autoplay policy -->
+<div id="startOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;justify-content:center;align-items:center;z-index:9999;cursor:pointer;" onclick="var h=document.getElementById('heartbeatSound');h.volume=1.0;h.play();this.remove();">
+  <div style="text-align:center;color:white;">
+    <div style="font-size:60px;">💗</div>
+    <p style="font-size:20px;margin-top:15px;">Tap anywhere to begin</p>
+  </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+<audio id="heartbeatSound" loop>
+  <source src="heartbeat.wav" type="audio/wav">
+</audio>
+
+<audio id="fireworkSound">
+  <source src="firework.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
