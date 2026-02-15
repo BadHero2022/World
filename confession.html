@@ -166,19 +166,23 @@ to{opacity:1;transform:translateY(0);}
     text-align:center;
   }
     /* ---------- CONFESSION PFP SECTION ---------- */
-  .pfp-wrap{
+   .pfp-wrap{
+    display:flex;
     flex-direction:column;
+    align-items:center;
     gap:20px;
+    margin:40px 0 60px;
   }
 
   .pfp{
-    width:120px;
-    height:120px;
+    width:90px;
+    height:90px;
   }
 
   .between-text{
-    padding:0 10px;
+    margin:10px 0 30px;
     text-align:center;
+    max-width:90%;
   }
   .autoplay-popup{
   position:fixed;
@@ -197,7 +201,22 @@ to{opacity:1;transform:translateY(0);}
   .pfp.right{
     transform:none !important;
   }
+  .confession-section,
+  .yes-section{
+    min-height: auto !important;
+    padding-top: 100px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .confession-section h1,
+  .confession-section h2{
+    margin-top: 0 !important;
+  }
 }
+.between-text{
+  margin-bottom: 40px;
+}
+
 
 </style>
 </head>
