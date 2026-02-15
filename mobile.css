@@ -91,49 +91,71 @@
     max-height: 85%;
   }
 
-  /* ---------- PFP CONFESSION ---------- */
+/* ===== CONFESSION PFP MOBILE FIX ===== */
+.confession-box{
+  text-align:center;
+}
 
-  .pfp-wrap {
-    display: flex;
-    flex-direction: row;           /* ALWAYS HORIZONTAL */
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin-top: 28px;
+.pfp-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:40px auto 0;
+  width:100%;
+}
+
+.pfp-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+  margin-bottom:20px;
+}
+
+.pfp{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+  opacity:0;
+  animation:orbitIn 2.5s ease forwards;
+}
+
+.pfp.left{ animation-delay:0.2s; }
+.pfp.right{ animation-delay:0.6s; }
+
+@keyframes orbitIn{
+  from{
+    transform:scale(0.6) translateY(20px);
+    opacity:0;
   }
-
-  .pfp {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
+  to{
+    transform:scale(1) translateY(0);
+    opacity:1;
   }
+}
 
-  .between-text {
-    margin-top: 16px;
-    text-align: center;
-    font-size: 14px;
-    opacity: 0.85;
+.between-text{
+  text-align:center;
+  max-width:260px;
+  font-size:16px;
+  line-height:1.6;
+  opacity:0;
+  animation:fadeUp 1.6s ease forwards;
+  animation-delay:1.2s;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(10px);
   }
-
-  /* ---------- ORBIT EFFECT (SOFT) ---------- */
-
-  .pfp.left {
-    animation: orbitLeft 3s ease-in-out infinite alternate;
+  to{
+    opacity:1;
+    transform:translateY(0);
   }
+}
 
-  .pfp.right {
-    animation: orbitRight 3s ease-in-out infinite alternate;
-  }
-
-  @keyframes orbitLeft {
-    from { transform: translateX(-6px); }
-    to   { transform: translateX(6px); }
-  }
-
-  @keyframes orbitRight {
-    from { transform: translateX(6px); }
-    to   { transform: translateX(-6px); }
-  }
 
   /* ---------- MUSIC CARDS (MAIN) ---------- */
 
