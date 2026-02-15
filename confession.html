@@ -149,6 +149,55 @@ to{opacity:1;transform:translateY(0);}
   to{opacity:1;transform:scale(1);}
 }
 
+@media (max-width: 768px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  /* ---------- GENERAL CENTERING ---------- */
+  .section,
+  .container{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  h1, h2, p{
+    text-align:center;
+  }
+    /* ---------- CONFESSION PFP SECTION ---------- */
+  .pfp-wrap{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .pfp{
+    width:120px;
+    height:120px;
+  }
+
+  .between-text{
+    padding:0 10px;
+    text-align:center;
+  }
+  .autoplay-popup{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  }
+  .autoplay-box{
+  width:90%;
+  max-width:320px;
+  text-align:center;
+  }
+  .pfp.left,
+  .pfp.right{
+    transform:none !important;
+  }
+}
 
 </style>
 </head>

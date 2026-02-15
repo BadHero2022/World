@@ -156,6 +156,69 @@ transition:1s;
 }
 .chat-img.show{opacity:1;transform:translateY(0);}
 
+/* ================= MOBILE FIXES ================= */
+@media (max-width: 768px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  /* ---------- GENERAL CENTERING ---------- */
+  .section,
+  .container{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  h1, h2, p{
+    text-align:center;
+  }
+
+  /* ---------- PIC POEM ---------- */
+  .pic-poem img{
+    max-width:100%;
+    height:auto;
+    margin:20px auto;
+    display:block;
+  }
+
+  /* ---------- IMAGE MODAL ---------- */
+  #imgModal img{
+    max-width:95%;
+    max-height:80vh;
+  }
+
+  /* ---------- POPUPS (nickname, “do you wanna know”) ---------- */
+  .story-box,
+  .popup-box{
+    width:90%;
+    max-width:340px;
+    padding:20px;
+  }
+    /* ---------- GENERAL CENTERING ---------- */
+  .section,
+  .container{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  h1, h2, p{
+    text-align:center;
+  }
+  .autoplay-popup{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    }
+    .autoplay-box{
+    width:90%;
+    max-width:320px;
+    text-align:center;
+    }
+}
 </style>
 </head>
 
