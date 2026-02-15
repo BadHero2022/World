@@ -148,6 +148,17 @@
     margin-top: 20px;
   }
 
+    .lyric-side{
+    position:static;          /* 🔥 IMPORTANT */
+    width:100%;
+    margin-top:18px;
+    text-align:center;
+    font-size:15px;
+    line-height:1.5;
+    opacity:1;
+    transform:none !important;
+  }
+
   .card-content {
     width: 100%;
     text-align: center;

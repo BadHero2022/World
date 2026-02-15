@@ -33,48 +33,56 @@ animation:fadeIn 1.5s ease;
 
 
 /* PFP ATTRACTION SECTION */
+/* ===== PFP ORBIT LAYOUT ===== */
 .pfp-wrap{
-  position:fixed;
-  bottom:20%;
-  left:50%;
-  transform:translateX(-50%);
   display:flex;
-  justify-content:center;
+  flex-direction:column;
   align-items:center;
-  gap:50px;
-  opacity:1;
-  z-index:1100;
+  margin-top:40px;
 }
 
+.pfp-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:40px;
+  margin-bottom:25px;
+}
 
 .pfp{
   width:90px;
   height:90px;
   border-radius:50%;
   object-fit:cover;
-  box-shadow:0 0 25px rgba(255,182,193,0.7);
-  transition: transform 3s ease;
+  animation:orbitIn 2.5s ease forwards;
 }
 
-/* Attraction movement */
-.pfp.left.move{
-  transform: translateX(25px);
+@keyframes orbitIn{
+  from{
+    transform:translateX(var(--from));
+    opacity:0;
+  }
+  to{
+    transform:translateX(0);
+    opacity:1;
+  }
 }
 
-.pfp.right.move{
-  transform: translateX(-25px);
+.pfp.left{
+  --from:-120px;
+}
+
+.pfp.right{
+  --from:120px;
 }
 
 .between-text{
-  max-width:220px;
-  font-size:15px;
-  line-height:1.6;
-  color:#ffd1dc;
-  opacity:0;
-  animation: fadeIn 1.2s ease forwards;
-  animation-delay:1.2s;
   text-align:center;
+  font-size:16px;
+  line-height:1.6;
+  max-width:260px;
 }
+
 
 
 /* Animations */
