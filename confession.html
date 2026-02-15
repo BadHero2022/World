@@ -202,9 +202,10 @@ function answerYes(){
   fireSound.volume = 0.5;
   fireSound.play();
 
-  // Hide confession content
+  // Hide confession letter
   document.querySelector(".letter").style.display = "none";
 
+  // Fireworks canvas setup
   const canvas = document.getElementById("fireworks");
   const ctx = canvas.getContext("2d");
   canvas.width = window.innerWidth;
@@ -215,7 +216,6 @@ function answerYes(){
   function createHeart(){
     const x = Math.random() * canvas.width;
     const y = Math.random() * canvas.height * 0.4;
-
     for(let i=0;i<25;i++){
       hearts.push({
         x,y,
@@ -242,71 +242,56 @@ function answerYes(){
 
   function animate(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-
     hearts.forEach((h,i)=>{
       h.x+=h.vx;
       h.y+=h.vy;
       h.alpha-=0.012;
-
       drawHeart(h.x,h.y,h.size,h.alpha);
-
       if(h.alpha<=0) hearts.splice(i,1);
     });
-
     requestAnimationFrame(animate);
   }
 
   animate();
-
   const launch = setInterval(createHeart,600);
+  setTimeout(()=>clearInterval(launch),7000);
 
-  setTimeout(()=>{
-    clearInterval(launch);
-  },7000);
+  // === STEP A: MESSAGE ===
+  const result = document.getElementById("resultContainer");
 
-  // Romantic message
   const msg = document.createElement("div");
   msg.className = "firework-message";
   msg.innerHTML = "I already know you will say yes 🥰💞...Happy Second Valentine's Day!";
-  document.body.appendChild(msg);
-  // Show PFP wrap after 1.5 seconds
-// Show PFPs with orbit attraction
-setTimeout(()=>{
+  result.appendChild(msg);
 
-  const wrap = document.createElement("div");
-container.innerHTML += `
-<div class="pfp-wrap">
-
-  <div class="pfp-row">
-    <img src="images/her.jpg" class="pfp left">
-    <img src="images/me.jpg" class="pfp right">
-  </div>
-
-  <div class="between-text">
-    <p>
-      From two separate worlds…<br>
-      to one shared heartbeat 🤍
-      Akthayzraan Forever 🫶🏻
-    </p>
-  </div>
-
-</div>
-`;
-
-
-  document.body.appendChild(wrap);
-
-  // Orbit-style attraction motion
+  // === STEP B: PFP ORBIT ===
   setTimeout(()=>{
-  document.getElementById("pfpHer").classList.add("move");
-  document.getElementById("pfpMe").classList.add("move");
-},400);
+    msg.style.display="none";
 
+    result.innerHTML = `
+      <div class="pfp-wrap">
 
-},1500);
+        <div class="pfp-row">
+          <img src="images/her.jpg" class="pfp left">
+          <img src="images/me.jpg" class="pfp right">
+        </div>
 
+        <div class="between-text">
+          <p>
+            From two separate worlds…<br>
+            to one shared heartbeat 🤍
+          </p>
+        </div>
 
+        <div style="margin-top:25px;font-size:18px;opacity:0.9;">
+          Akthayzraan Forever 🫶🏻
+        </div>
+
+      </div>
+    `;
+  }, 2500);
 }
+
 
 
 
@@ -342,6 +327,17 @@ window.addEventListener("load",()=>{
 <audio id="fireworkSound">
   <source src="firework.mp3" type="audio/mpeg">
 </audio>
+<div id="resultContainer" style="
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:1001;
+  pointer-events:none;
+"></div>
 
 </body>
 </html>
